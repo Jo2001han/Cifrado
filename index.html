@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="MELO: aprende y memoriza las notas musicales con el cifrado americano.">
+<title>MELO — Academia musical</title>
+<style>
+:root{--navy:#10243a;--navy2:#183650;--teal:#19b89a;--teal-dark:#108a78;--ink:#172536;--muted:#6b7b8d;--paper:#f4f7f8;--white:#fff;--line:#e3eaee;--good:#16865f;--bad:#c44b4b;--shadow:0 14px 40px rgba(16,36,58,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+button{font:inherit;cursor:pointer}.top{background:var(--navy);color:white;padding:18px 22px}.nav{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.13em;font-size:1.35rem}.logo{width:38px;height:38px;border-radius:12px;background:var(--teal);display:grid;place-items:center;color:var(--navy);font-size:1.2rem;font-weight:900;letter-spacing:0}.tag{font-size:.78rem;color:#c8d7e2;letter-spacing:.02em}
+main{max-width:1080px;margin:0 auto;padding:36px 22px 60px}.hero{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:27px}.eyebrow{color:var(--teal-dark);font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.hero h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.08;margin:8px 0 10px;color:var(--navy);letter-spacing:-.04em}.hero p{margin:0;color:var(--muted);max-width:610px}.hero-mark{font-size:4.5rem;color:#dce8e9;font-weight:900;letter-spacing:-.09em;line-height:1}
+.tabs{display:flex;gap:9px;background:#e8eef1;padding:6px;border-radius:15px;width:max-content;margin:0 0 22px}.tab{border:0;background:transparent;color:#536477;font-weight:800;padding:11px 22px;border-radius:11px}.tab.active{background:var(--white);color:var(--navy);box-shadow:0 3px 12px #10243a12}
+.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(19px,4vw,30px);box-shadow:var(--shadow)}.panel-head{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:20px}.panel h2{color:var(--navy);font-size:1.35rem;margin:0 0 5px}.sub{color:var(--muted);font-size:.92rem;margin:0}.small-btn{border:1px solid var(--line);background:white;color:var(--navy);font-weight:750;border-radius:10px;padding:9px 13px}
+.notes{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.note{border:1px solid var(--line);border-radius:16px;padding:18px 12px;text-align:center;background:#fbfcfd}.letter{font-size:2rem;font-weight:900;color:var(--navy);line-height:1.1}.equals{font-size:.75rem;color:#9aa8b4;margin:5px 0}.spanish{font-size:1.12rem;font-weight:800;color:var(--teal-dark)}.note.hidden .spanish{filter:blur(7px);user-select:none}
+.tip{margin-top:18px;padding:14px 16px;border-radius:13px;background:#eff8f6;color:#27665b;font-size:.9rem}.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:17px}.stats{display:flex;gap:9px;flex-wrap:wrap}.stat{background:#f2f6f8;border-radius:11px;padding:8px 12px;font-size:.82rem;color:#607184}.stat strong{color:var(--navy);margin-left:4px}.progress{height:7px;background:#e9eff2;border-radius:99px;overflow:hidden;margin:0 0 25px}.bar{height:100%;width:0;background:var(--teal);transition:width .2s}.question-label{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-weight:850;color:var(--teal-dark)}.question{font-size:clamp(1.35rem,4vw,2rem);font-weight:850;color:var(--navy);margin:8px 0 20px}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.answer{padding:16px;border:1px solid var(--line);border-radius:13px;background:white;color:var(--navy);font-size:1.05rem;font-weight:800;text-align:center;transition:.15s}.answer:hover:not(:disabled){border-color:var(--teal);background:#f2fbf9}.answer:disabled{cursor:default}.answer.correct{background:#eaf7f1;border-color:#80c8a9;color:var(--good)}.answer.wrong{background:#fff0ef;border-color:#e1a09a;color:var(--bad)}.feedback{min-height:28px;margin:16px 0 4px;font-weight:750}.feedback.good{color:var(--good)}.feedback.bad{color:var(--bad)}.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:15px}.primary{border:0;border-radius:12px;padding:12px 20px;background:var(--teal);color:#082b2b;font-weight:850}.primary:hover{background:#35c9ad}.secondary{border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:white;color:var(--navy);font-weight:800}.hidden-view{display:none}.finish{text-align:center;padding:25px 10px}.finish .score{font-size:3rem;font-weight:900;color:var(--teal-dark)}.finish h3{color:var(--navy);font-size:1.5rem;margin:8px}.footer{text-align:center;color:#8795a2;font-size:.8rem;margin-top:25px}
+@media(max-width:650px){main{padding:27px 15px 45px}.hero-mark{display:none}.notes{grid-template-columns:repeat(2,1fr)}.panel-head{align-items:center}.answers{grid-template-columns:1fr 1fr}.answer{padding:14px 8px}.tag{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="nav"><div class="brand"><div class="logo">M</div>MELO</div><div class="tag">ACADEMIA MUSICAL · APRENDE A TU RITMO</div></div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">Tu espacio para aprender música</div><h1>El cifrado americano,<br>más fácil que nunca.</h1><p>Descubre cómo se relacionan las letras del cifrado americano con los nombres de las notas musicales. Primero repasa y después pon a prueba lo aprendido.</p></div><div class="hero-mark">♪</div></section>
+<div class="tabs" role="tablist" aria-label="Secciones"><button class="tab active" id="tabStudy" role="tab" aria-selected="true">REPASAR</button><button class="tab" id="tabPlay" role="tab" aria-selected="false">JUGAR</button></div>
+<section class="panel" id="studyPanel">
+<div class="panel-head"><div><h2>Las siete notas musicales</h2><p class="sub">Memoriza cada letra y su equivalencia en español.</p></div><button class="small-btn" id="toggleAnswers">Ocultar notas</button></div>
+<div class="notes" id="notes"></div>
+<div class="tip"><strong>Recuerda:</strong> el cifrado americano utiliza las letras A, B, C, D, E, F y G para representar las siete notas musicales.</div>
+</section>
+<section class="panel hidden-view" id="playPanel">
+<div id="quizActive">
+<div class="quiz-top"><div><h2>¡Es tu turno!</h2><p class="sub">Responde sin consultar la sección de repaso.</p></div><div class="stats"><div class="stat">Pregunta<strong id="count">1/10</strong></div><div class="stat">Puntos<strong id="score">0</strong></div></div></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="question-label">Selecciona la respuesta correcta</div><div class="question" id="question">¿Qué nota representa la letra C?</div>
+<div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="actions"><button class="secondary" id="restart">Reiniciar</button><button class="primary" id="next" disabled>Siguiente</button></div>
+</div>
+<div class="finish hidden-view" id="finish"><div class="eyebrow">Reto completado</div><div class="score" id="finalScore">0/10</div><h3>¡Buen trabajo!</h3><p class="sub" id="finalText">Sigue practicando para memorizar todas las notas.</p><button class="primary" id="again">Volver a jugar</button></div>
+</section>
+<div class="footer">MELO · Aprende música, una nota a la vez.</div>
+</main>
+<script>
+const notes=[['A','LA'],['B','SI'],['C','DO'],['D','RE'],['E','MI'],['F','FA'],['G','SOL']];
+const notesEl=document.getElementById('notes');let revealed=true;
+function renderNotes(){notesEl.innerHTML=notes.map(([a,b])=>`<div class="note ${revealed?'':'hidden'}"><div class="letter">${a}</div><div class="equals">CORRESPONDE A</div><div class="spanish">${b}</div></div>`).join('');}
+renderNotes();
+document.getElementById('toggleAnswers').onclick=()=>{revealed=!revealed;renderNotes();document.getElementById('toggleAnswers').textContent=revealed?'Ocultar notas':'Mostrar notas';};
+const studyPanel=document.getElementById('studyPanel'),playPanel=document.getElementById('playPanel'),tabStudy=document.getElementById('tabStudy'),tabPlay=document.getElementById('tabPlay');
+function switchTab(play){studyPanel.classList.toggle('hidden-view',play);playPanel.classList.toggle('hidden-view',!play);tabStudy.classList.toggle('active',!play);tabPlay.classList.toggle('active',play);tabStudy.setAttribute('aria-selected',String(!play));tabPlay.setAttribute('aria-selected',String(play));if(play)startQuiz();}
+tabStudy.onclick=()=>switchTab(false);tabPlay.onclick=()=>switchTab(true);
+let questions=[],index=0,points=0,answered=false;const total=10;
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5);}
+function buildQuestions(){let pool=[];notes.forEach(([letter,name])=>{pool.push({q:`¿Qué nota representa la letra ${letter}?`,correct:name,opts:notes.map(n=>n[1])});pool.push({q:`¿Qué letra representa la nota ${name}?`,correct:letter,opts:notes.map(n=>n[0])});});return shuffle(pool).slice(0,total);}
+function startQuiz(){questions=buildQuestions();index=0;points=0;document.getElementById('quizActive').classList.remove('hidden-view');document.getElementById('finish').classList.add('hidden-view');showQuestion();}
+function showQuestion(){answered=false;let item=questions[index];document.getElementById('count').textContent=`${index+1}/${total}`;document.getElementById('score').textContent=points;document.getElementById('bar').style.width=`${index/total*100}%`;document.getElementById('question').textContent=item.q;document.getElementById('feedback').textContent='';document.getElementById('feedback').className='feedback';document.getElementById('next').disabled=true;document.getElementById('next').textContent=index===total-1?'Ver resultado':'Siguiente';document.getElementById('answers').innerHTML=shuffle(item.opts).slice(0,4).map(opt=>`<button class="answer" type="button">${opt}</button>`).join('');document.querySelectorAll('.answer').forEach(btn=>btn.onclick=()=>choose(btn,item));}
+function choose(btn,item){if(answered)return;answered=true;let correct=btn.textContent===item.correct;if(correct)points++;document.querySelectorAll('.answer').forEach(b=>{b.disabled=true;if(b.textContent===item.correct)b.classList.add('correct');});if(!correct)btn.classList.add('wrong');let fb=document.getElementById('feedback');fb.textContent=correct?'¡Correcto! Muy bien.':`No es correcto. La respuesta era ${item.correct}.`;fb.classList.add(correct?'good':'bad');document.getElementById('score').textContent=points;document.getElementById('next').disabled=false;}
+function nextQuestion(){if(!answered)return;if(index<total-1){index++;showQuestion();}else{document.getElementById('quizActive').classList.add('hidden-view');document.getElementById('finish').classList.remove('hidden-view');document.getElementById('finalScore').textContent=`${points}/${total}`;document.getElementById('finalText').textContent=points>=8?'¡Excelente! Tienes muy bien aprendidas las equivalencias.':points>=5?'Vas por buen camino. Repasa un poco más y vuelve a intentarlo.':'No te desanimes: vuelve a repasar y prueba otra vez.';}}
+document.getElementById('next').onclick=nextQuestion;document.getElementById('restart').onclick=startQuiz;document.getElementById('again').onclick=startQuiz;
+</script>
+</body>
+</html>
